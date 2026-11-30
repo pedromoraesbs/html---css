@@ -5,6 +5,13 @@ import { PAPEIS } from "@/lib/constantes";
 import { pode } from "@/lib/permissoes";
 import { EMPRESA } from "@/lib/empresa";
 import "./globals.css";
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--fonte-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: `${EMPRESA.sistema} — Gestão de Equipamentos`,
@@ -22,11 +29,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const u = await usuarioAtual();
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="pt-BR" className={inter.variable}>
       <body>
         <Cabecalho
           nomeSistema={EMPRESA.sistema}

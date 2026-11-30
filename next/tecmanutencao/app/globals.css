@@ -4,7 +4,7 @@
   --r:12px;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+body{margin:0;font-family:var(--fonte-inter),system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
 header.topo{background:#0f172a;color:#fff;padding:0 24px;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));display:flex;align-items:center;gap:24px;height:60px;position:sticky;top:0;z-index:30}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
@@ -156,8 +156,8 @@ td .muted{white-space:nowrap}
 
 /* ---------- número do chamado ---------- */
 .chamado-auto{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 11px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.03em}
-.chamado-auto span{color:var(--muted);font-weight:500;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
-.chamado-auto small{margin-left:auto;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:#0e7490;background:#cffafe;padding:2px 8px;border-radius:999px;letter-spacing:0}
+.chamado-auto span{color:var(--muted);font-weight:500;font-family:var(--fonte-inter),system-ui,sans-serif;letter-spacing:0}
+.chamado-auto small{margin-left:auto;font-family:var(--fonte-inter),system-ui,sans-serif;font-size:12px;font-weight:600;color:#0e7490;background:#cffafe;padding:2px 8px;border-radius:999px;letter-spacing:0}
 .chamado-tag{margin:2px 0 0;color:var(--muted);font-size:15px}
 .chamado-tag b{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);font-size:16px}
 .chamado-lista{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
