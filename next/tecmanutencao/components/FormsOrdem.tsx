@@ -54,15 +54,10 @@ export function FormAndamento({ id, status }: { id: number; status: StatusKey })
 /* ---------- Resposta do cliente ao orçamento (campo) ---------- */
 export function FormRespostaOrcamento({ id, orcamento }: { id: number; orcamento: string }) {
   const [r, acao, enviando] = useActionState<Resultado, FormData>(acaoRespostaOrcamento, {});
-  const resposta = useRef<HTMLInputElement>(null);
-  const marcar = (v: string) => () => {
-    if (resposta.current) resposta.current.value = v;
-  };
   return (
     <form action={acao} className="panel destaque" key={r.t}>
       <h3>Resposta do cliente ao orçamento de {orcamento}</h3>
       <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="resposta" ref={resposta} />
       <div className="fg">
         <div className="f full">
           <label>Observação (opcional)</label>
@@ -71,8 +66,12 @@ export function FormRespostaOrcamento({ id, orcamento }: { id: number; orcamento
       </div>
       <Mensagem r={r} />
       <div className="actions" style={{ marginTop: 12 }}>
-        <button className="btn sm danger" onClick={marcar("recusado")} disabled={enviando}>Cliente recusou</button>
-        <button className="btn sm ok" onClick={marcar("aprovado")} disabled={enviando}>Cliente aprovou</button>
+        <button type="submit" name="resposta" value="recusado" className="btn sm danger" disabled={enviando}>
+          Cliente recusou
+        </button>
+        <button type="submit" name="resposta" value="aprovado" className="btn sm ok" disabled={enviando}>
+          Cliente aprovou
+        </button>
       </div>
     </form>
   );

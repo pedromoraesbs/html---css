@@ -20,8 +20,7 @@ export default function Cabecalho({ nomeSistema, usuario, podeEntrada, podeUsuar
   const p = usePathname();
   const [aberto, setAberto] = useState(false);
 
-  // fecha o menu ao trocar de página
-  useEffect(() => setAberto(false), [p]);
+
 
   // fecha com Esc
   useEffect(() => {
@@ -64,7 +63,7 @@ export default function Cabecalho({ nomeSistema, usuario, podeEntrada, podeUsuar
           <div className="menu">
             <nav>
               {links.map((l) => (
-                <Link key={l.href} href={l.href} aria-current={l.ativo ? "page" : undefined}>
+                <Link key={l.href} href={l.href} onClick={() => setAberto(false)} aria-current={l.ativo ? "page" : undefined}>
                   {l.label}
                 </Link>
               ))}
